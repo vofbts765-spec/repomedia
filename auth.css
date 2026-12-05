@@ -1,0 +1,169 @@
+/* Login and registration page styles. */
+
+.auth-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.auth-shell {
+  width: min(980px,100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: #0d1522eF;
+  box-shadow: var(--shadow);
+}
+
+.auth-brand {
+  padding: 48px;
+  background: linear-gradient(145deg,#122a3e,#1a1732);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 620px;
+}
+
+.auth-brand h1 {
+  font-size: 40px;
+  line-height: 1.08;
+  letter-spacing: -.05em;
+  margin: 15px 0;
+}
+
+.auth-brand p {
+  color: #aabbd0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.auth-feature {
+  display: grid;
+  gap: 13px;
+  margin-top: 28px;
+  font-size: 12px;
+  color: #cfdeef;
+}
+
+.auth-feature span:before {
+  content: "◆";
+  color: var(--cyan);
+  font-size: 9px;
+  margin-right: 10px;
+}
+
+.auth-form-side {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-form-side h2 {
+  font-size: 28px;
+  margin: 6px 0;
+}
+
+.auth-form-side .sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 25px;
+}
+
+.tabs {
+  display: flex;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #070e19;
+  margin-bottom: 18px;
+}
+
+.tab {
+  flex: 1;
+  border: 0;
+  border-radius: 8px;
+  padding: 11px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.tab.active {
+  background: #17303d;
+  color: var(--cyan);
+}
+
+.form {
+  display: grid;
+  gap: 13px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: 800;
+  color: #bac9da;
+}
+
+.field input,.field textarea,.field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 13px;
+  background: #091321;
+  color: var(--text);
+  outline: none;
+  font-size: 13px;
+}
+
+.field textarea {
+  min-height: 105px;
+  resize: vertical;
+}
+
+.notice {
+  display: none;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 11px;
+  color: #c9d8e9;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.notice.show {
+  display: block;
+}
+
+.notice.error {
+  color: #ffb2b8;
+  border-color: #ff7b8440;
+  background: #351a25;
+}
+
+.notice.success {
+  color: #9be9c2;
+  border-color: #60e1a944;
+  background: #102920;
+}
+
+.form-note {
+  color: #74869f;
+  font-size: 10px;
+  line-height: 1.65;
+  margin-top: 19px;
+}
+
+.hidden {
+  display: none !important;
+}
