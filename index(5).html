@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c15">
+  <meta name="description" content="CyberAlfa Media Hub — cybersecurity learning, research, tutorials and technical media.">
+  <title>CyberAlfa Media Hub | Research, Learn, Explore</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#070c15;--panel:#101a29;--panel2:#0c1421;--text:#edf5ff;--muted:#9aabc1;
+      --line:rgba(157,187,222,.15);--cyan:#62e5df;--blue:#6c96ff;--purple:#b28aff;
+      --green:#6ce6b1;--shadow:0 24px 70px rgba(0,0,0,.35);--radius:20px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:radial-gradient(ellipse at 10% 0%,rgba(45,119,150,.16),transparent 34%),radial-gradient(ellipse at 94% 28%,rgba(116,71,171,.13),transparent 33%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}
+    .container{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:30;background:rgba(7,12,21,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:max-content;font-weight:850;letter-spacing:.045em;font-size:13px}
+    .brand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:#07121f;font-weight:950;font-size:16px;background:linear-gradient(135deg,var(--cyan),var(--blue) 58%,var(--purple));box-shadow:0 8px 28px rgba(98,229,223,.18)}
+    .brand small{display:block;margin-top:3px;color:#93a8c2;font-size:9px;letter-spacing:.19em;font-weight:750}
+    .nav-links{display:flex;align-items:center;gap:27px;color:#a8b8cd;font-size:12px;font-weight:700}
+    .nav-links a{transition:color .2s}.nav-links a:hover{color:var(--cyan)}
+    .nav-actions{display:flex;align-items:center;gap:10px}
+    .btn{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#dce9f8;border-radius:11px;padding:11px 15px;font-weight:750;font-size:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(98,229,223,.42);background:rgba(98,229,223,.07)}
+    .btn-primary{border:0;color:#07121f;background:linear-gradient(100deg,var(--cyan),#91b8ff 62%,#c09aff);box-shadow:0 9px 24px rgba(90,169,221,.14)}
+    .btn-primary:hover{filter:brightness(1.07)}
+    .member-state{display:none;align-items:center;gap:9px;color:#c9d8e9;font-size:11px;font-weight:700}
+    .member-state.show{display:flex}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,rgba(98,229,223,.25),rgba(178,138,255,.3));border:1px solid var(--line);color:var(--cyan);font-weight:850}
+    .menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--text);font-size:20px}
+    .hero{padding:70px 0 54px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cyan);font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:23px;height:1px;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    h1{font-size:clamp(44px,6vw,72px);line-height:.99;letter-spacing:-.065em;margin:22px 0 20px;max-width:680px}
+    h1 span{background:linear-gradient(95deg,var(--cyan),#a1b4ff 65%,#c59cff);background-clip:text;-webkit-background-clip:text;color:transparent}
+    .hero-copy{max-width:570px;color:#a8b8cc;font-size:15px;line-height:1.85;margin:0}
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
+    .hero-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#8093ac;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+    .hero-meta span{display:flex;align-items:center;gap:8px}.meta-dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(108,230,177,.7)}
+    .showcase{position:relative;min-height:410px;border:1px solid rgba(145,182,220,.2);border-radius:26px;overflow:hidden;background:linear-gradient(145deg,rgba(18,42,60,.95),rgba(20,19,44,.97));box-shadow:var(--shadow)}
+    .showcase:before,.showcase:after{content:"";position:absolute;border-radius:50%;pointer-events:none}.showcase:before{width:380px;height:380px;right:-145px;top:-160px;border:1px solid rgba(98,229,223,.19);box-shadow:0 0 0 30px rgba(98,229,223,.025),0 0 0 65px rgba(178,138,255,.025)}.showcase:after{width:290px;height:290px;left:-130px;bottom:-190px;background:radial-gradient(circle,rgba(74,136,202,.27),transparent 68%)}
+    .showcase-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:23px 24px;color:#9aacc2;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    .live-pill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(108,230,177,.25);background:rgba(108,230,177,.07);color:#9cebc6;padding:7px 10px;border-radius:99px;font-size:9px;letter-spacing:.1em}
+    .live-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+    .visual-core{position:absolute;inset:78px 28px 88px;display:grid;place-items:center;overflow:hidden}
+    .orbit{position:absolute;width:min(75%,300px);aspect-ratio:1;border:1px solid rgba(98,229,223,.2);border-radius:50%;box-shadow:0 0 0 23px rgba(98,229,223,.025),0 0 0 49px rgba(178,138,255,.025);transform:rotate(-23deg)}
+    .orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(178,138,255,.25);border-radius:50%;inset:25px -36px;transform:rotate(55deg)}.orbit:after{inset:62px -62px;transform:rotate(-36deg);border-color:rgba(98,229,223,.16)}
+    .core-card{position:relative;z-index:2;width:min(280px,78%);padding:23px;border-radius:18px;border:1px solid rgba(176,205,236,.2);background:linear-gradient(150deg,rgba(9,20,34,.93),rgba(20,26,49,.92));box-shadow:0 18px 50px rgba(0,0,0,.32);text-align:center}
+    .core-icon{width:66px;height:66px;margin:0 auto 15px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(98,229,223,.18),rgba(108,150,255,.2),rgba(178,138,255,.17));border:1px solid rgba(98,229,223,.25);color:var(--cyan);font-size:27px}
+    .core-card strong{display:block;font-size:17px;letter-spacing:-.03em}.core-card p{margin:8px 0 0;color:#8fa3bc;font-size:11px;line-height:1.6}
+    .showcase-bottom{position:absolute;z-index:2;left:24px;right:24px;bottom:21px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#91a3ba;font-size:10px}.showcase-bottom b{color:#dce9f6;font-size:11px;display:block;margin-bottom:4px}
+    .stat-strip{border-block:1px solid var(--line);background:rgba(255,255,255,.018)}.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 0}.stat{padding:4px 20px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat b{font-size:14px;letter-spacing:-.02em}.stat span{display:block;color:#8295ad;font-size:10px;margin-top:4px}
+    .section{padding:77px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:26px}.section-head h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.05em;margin:11px 0 0}.section-head p{color:#8fa1b8;font-size:12px;line-height:1.7;margin:9px 0 0;max-width:560px}
+    .library-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:22px}.search-wrap{position:relative;flex:1;min-width:230px}.search-wrap input{width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(10,18,30,.8);color:var(--text);padding:13px 15px 13px 42px;outline:none;font-size:12px}.search-wrap input:focus{border-color:rgba(98,229,223,.55);box-shadow:0 0 0 3px rgba(98,229,223,.07)}.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#8195ad}
+    .filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#9eafc4;padding:10px 13px;border-radius:10px;font-size:10px;font-weight:750}.filter.active,.filter:hover{color:var(--cyan);border-color:rgba(98,229,223,.35);background:rgba(98,229,223,.07)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.media-card{min-width:0;border:1px solid var(--line);border-radius:17px;overflow:hidden;background:linear-gradient(155deg,rgba(17,28,44,.92),rgba(10,17,29,.96));transition:transform .22s,border-color .22s,box-shadow .22s}.media-card:hover{transform:translateY(-4px);border-color:rgba(98,229,223,.3);box-shadow:0 15px 34px rgba(0,0,0,.2)}
+    .thumb{height:174px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#12364a,#182b4e 52%,#2b1e4a)}.thumb:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(190,220,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(190,220,255,.055) 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(to bottom,black,transparent)}.thumb:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(98,229,223,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(98,229,223,.025),0 0 0 48px rgba(178,138,255,.025)}
+    .thumb.t2{background:linear-gradient(135deg,#152b43,#202044 57%,#39214a)}.thumb.t3{background:linear-gradient(135deg,#123b3d,#1b3051 60%,#231c3d)}.thumb.t4{background:linear-gradient(135deg,#1b2949,#253451 55%,#3b234a)}.thumb.t5{background:linear-gradient(135deg,#123849,#17294d 58%,#322044)}.thumb.t6{background:linear-gradient(135deg,#1d3142,#182647 58%,#34254a)}
+    .thumb-symbol{position:relative;z-index:1;width:72px;height:72px;border-radius:22px;display:grid;place-items:center;border:1px solid rgba(98,229,223,.25);background:rgba(6,15,28,.6);box-shadow:0 10px 32px rgba(0,0,0,.22);color:#a1f1e8;font-size:27px}
+    .thumb-label{position:absolute;z-index:2;left:13px;top:13px;background:rgba(5,12,21,.7);border:1px solid rgba(193,219,246,.17);border-radius:7px;padding:6px 8px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#b9cbe0;font-weight:800}.duration{position:absolute;z-index:2;right:12px;bottom:11px;background:rgba(4,9,16,.8);border-radius:6px;padding:5px 7px;font-size:9px;color:#c6d6e8}
+    .card-body{padding:17px}.card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#7f94ad;font-size:9px;text-transform:uppercase;letter-spacing:.09em;font-weight:800}.demo-tag{color:#e8c88c;border:1px solid rgba(232,200,140,.2);background:rgba(232,200,140,.06);border-radius:5px;padding:4px 6px}.card-body h3{font-size:15px;letter-spacing:-.025em;line-height:1.35;margin:12px 0 7px}.card-body p{color:#8fa1b7;font-size:11px;line-height:1.7;margin:0;min-height:38px}.card-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#8094ad;font-size:10px}.card-link{border:0;background:none;color:var(--cyan);font-size:10px;font-weight:800;padding:0}
+    .empty{display:none;text-align:center;padding:36px;border:1px dashed var(--line);border-radius:15px;color:#9aabc0;font-size:12px}.empty.show{display:block}
+    .topic-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.topic{padding:18px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(16,26,41,.7);transition:.2s}.topic:hover{border-color:rgba(98,229,223,.3);transform:translateY(-3px)}.topic-icon{font-size:20px;margin-bottom:12px}.topic b{display:block;font-size:11px}.topic span{display:block;color:#8194ad;font-size:9px;margin-top:6px}
+    .community{padding:35px;border:1px solid rgba(98,229,223,.2);border-radius:22px;background:linear-gradient(110deg,rgba(23,65,78,.42),rgba(35,30,65,.58));display:flex;align-items:center;justify-content:space-between;gap:26px}.community h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.05em;margin:10px 0 8px}.community p{color:#a4b4c8;font-size:12px;line-height:1.7;margin:0;max-width:610px}
+    footer{border-top:1px solid var(--line);padding:27px 0;color:#7588a2;font-size:10px}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}.footer-links{display:flex;gap:18px}.footer-links a:hover{color:var(--cyan)}
+    .modal-backdrop{position:fixed;inset:0;z-index:60;background:rgba(2,7,14,.76);backdrop-filter:blur(8px);display:none;place-items:center;padding:20px}.modal-backdrop.show{display:grid}.modal{width:min(460px,100%);border:1px solid rgba(157,187,222,.2);border-radius:18px;background:#101a29;box-shadow:var(--shadow);padding:25px}.modal h3{font-size:20px;margin:0 0 10px}.modal p{font-size:12px;color:#9aabc1;line-height:1.75;margin:0 0 18px}.modal-actions{display:flex;justify-content:flex-end;gap:9px}
+    @media(max-width:940px){.hero-grid{gap:30px}.cards{grid-template-columns:repeat(2,1fr)}.topic-grid{grid-template-columns:repeat(3,1fr)}.nav-links{gap:16px}}
+    @media(max-width:720px){.container{width:min(100% - 30px,560px)}.nav{height:66px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;left:15px;right:15px;top:73px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#0d1726;box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:12px}.nav-actions .btn{padding:10px 12px}.nav-actions .btn-secondary{display:none}.hero{padding:48px 0 38px}.hero-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(43px,12vw,61px)}.showcase{min-height:340px}.visual-core{inset:70px 15px 82px}.stats{grid-template-columns:repeat(2,1fr);gap:14px 0}.stat:nth-child(2){border:0}.stat:nth-child(3){padding-left:0}.section{padding:57px 0}.section-head{align-items:flex-start;flex-direction:column;gap:15px}.cards{grid-template-columns:1fr 1fr;gap:11px}.thumb{height:145px}.card-body{padding:13px}.card-body h3{font-size:13px}.card-body p{font-size:10px}.topic-grid{grid-template-columns:repeat(2,1fr)}.community{padding:25px;align-items:flex-start;flex-direction:column}}
+    @media(max-width:430px){.brand{font-size:11px}.brand-mark{width:36px;height:36px}.nav-actions .btn-primary{font-size:10px}.cards{grid-template-columns:1fr}.thumb{height:185px}.hero-buttons .btn{flex:1}.hero-meta{gap:12px}.topic-grid{grid-template-columns:1fr 1fr}.stat{padding-inline:12px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="CyberAlfa Media Hub home">
+        <span class="brand-mark">CA</span><span>CYBERALFA <small>MEDIA HUB</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#library">Library</a><a href="#topics">Topics</a><a href="#about">About</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="member-state" id="memberState"><span class="avatar" id="avatarText">M</span><span id="memberName">Member</span></div>
+        <a class="btn btn-secondary" id="accountBtn" href="cyberalfa-media-hub-auth-v2.html">Account</a>
+        <a class="btn btn-primary" id="loginBtn" href="cyberalfa-media-hub-auth-v2.html">Log in / Join</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Research · Learning · Media</div>
+          <h1>Explore the world of <span>cyber knowledge.</span></h1>
+          <p class="hero-copy">A focused home for cybersecurity tutorials, research demonstrations, proof-of-concepts and technical learning. Explore the library, build your knowledge and join a responsible learning community.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#library">Explore the library <span aria-hidden="true">↗</span></a>
+            <a class="btn" href="cyberalfa-media-hub-auth-v2.html">Create your account</a>
+          </div>
+          <div class="hero-meta"><span><i class="meta-dot"></i> Learn responsibly</span><span>Curated technical media</span><span>Community access</span></div>
+        </div>
+        <div class="showcase" aria-label="CyberAlfa Media Hub featured collection">
+          <div class="showcase-top"><span>CyberAlfa / Featured space</span><span class="live-pill"><i></i> Media hub</span></div>
+          <div class="visual-core"><div class="orbit"></div><div class="core-card"><div class="core-icon">⌘</div><strong>Knowledge in motion</strong><p>Research notes, practical learning and technical media — gathered in one place.</p></div></div>
+          <div class="showcase-bottom"><div><b>THE LEARNING ARCHIVE</b><span>Videos · Tutorials · Research</span></div><span>01 / 04</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stat-strip"><div class="container stats">
+      <div class="stat"><b>Video Library</b><span>Browse learning content</span></div>
+      <div class="stat"><b>Research POCs</b><span>Explore demonstrations</span></div>
+      <div class="stat"><b>Member Community</b><span>Join the discussion</span></div>
+      <div class="stat"><b>Curated Topics</b><span>Find your next lesson</span></div>
+    </div></div>
+
+    <section class="section" id="library">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Explore the collection</div><h2>Media Library</h2><p>Explore the main content areas of CyberAlfa. The cards below are sample layouts; real videos and metadata will be connected in the next development stage.</p></div>
+          <a class="btn" href="cyberalfa-media-hub-auth-v2.html">Member access ↗</a>
+        </div>
+        <div class="library-tools">
+          <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search tutorials, research, topics…" aria-label="Search library"></label>
+          <div class="filters" id="filters" aria-label="Filter library">
+            <button class="filter active" type="button" data-filter="all">All</button>
+            <button class="filter" type="button" data-filter="tutorial">Tutorials</button>
+            <button class="filter" type="button" data-filter="research">Research POCs</button>
+            <button class="filter" type="button" data-filter="learning">Learning</button>
+          </div>
+        </div>
+        <div class="cards" id="cards">
+          <article class="media-card" data-category="tutorial" data-search="network security fundamentals networking tutorial">
+            <div class="thumb"><span class="thumb-label">Tutorial</span><span class="thumb-symbol">⌁</span><span class="duration">Sample</span></div>
+            <div class="card-body"><div class="card-meta"><span>Networking</span><span class="demo-tag">Demo content</span></div><h3>Network Security Fundamentals</h3><p>A sample card for introductory network security lessons and guided learning.</p><div class="card-foot"><span>Learning series</span><button class="card-link preview-btn" type="button">Preview ↗</button></div></div>
+          </article>
+          <article class="media-card" data-category="research" data-search="web security research poc lab demonstration">
+            <div class="thumb t2"><span class="thumb-label">Research POC</span><span class="thumb-symbol">⌬</span><span class="duration">Sample</span></div>
+            <div class="card-body"><div class="card-meta"><span>Web Security</span><span class="demo-tag">Demo content</span></div><h3>Web Security Research Lab</h3><p>A sample layout for responsible, authorized security demonstrations.</p><div class="card-foot"><span>Research archive</span><button class="card-link preview-btn" type="button">Preview ↗</button></div></div>
+          </article>
+          <article class="media-card" data-category="learning" data-search="linux essentials command line learning">
+            <div class="thumb t3"><span class="thumb-label">Learning</span><span class="thumb-symbol">&gt;_</span><span class="duration">Sample</span></div>
+            <div class="card-body"><div class="card-meta"><span>Linux</span><span class="demo-tag">Demo content</span></div><h3>Linux Essentials</h3><p>A sample content space for Linux concepts, tools and terminal basics.</p><div class="card-foot"><span>Learning series</span><button class="card-link preview-btn" type="button">Preview ↗</button></div></div>
+          </article>
+          <article class="media-card" data-category="tutorial" data-search="digital forensics metadata tutorial evidence">
+            <div class="thumb t4"><span class="thumb-label">Tutorial</span><span class="thumb-symbol">◎</span><span class="duration">Sample</span></div>
+            <div class="card-body"><div class="card-meta"><span>Digital Forensics</span><span class="demo-tag">Demo content</span></div><h3>Digital Forensics Basics</h3><p>A sample card for metadata, file analysis and digital investigation topics.</p><div class="card-foot"><span>Learning series</span><button class="card-link preview-btn" type="button">Preview ↗</button></div></div>
+          </article>
+          <article class="media-card" data-category="research" data-search="application security responsible research demonstration">
+            <div class="thumb t5"><span class="thumb-label">Research POC</span><span class="thumb-symbol">◇</span><span class="duration">Sample</span></div>
+            <div class="card-body"><div class="card-meta"><span>Application Security</span><span class="demo-tag">Demo content</span></div><h3>Application Security Notes</h3><p>A sample layout for research notes and controlled application-security demos.</p><div class="card-foot"><span>Research archive</span><button class="card-link preview-btn" type="button">Preview ↗</button></div></div>
+          </article>
+          <article class="media-card" data-category="learning" data-search="python programming scripting learning">
+            <div class="thumb t6"><span class="thumb-label">Learning</span><span class="thumb-symbol">Py</span><span class="duration">Sample</span></div>
+            <div class="card-body"><div class="card-meta"><span>Programming</span><span class="demo-tag">Demo content</span></div><h3>Python for Security Learning</h3><p>A sample content space for Python programming and safe automation concepts.</p><div class="card-foot"><span>Learning series</span><button class="card-link preview-btn" type="button">Preview ↗</button></div></div>
+          </article>
+        </div>
+        <div class="empty" id="emptyState">No sample items match your search. Try another keyword or category.</div>
+      </div>
+    </section>
+
+    <section class="section" id="topics" style="padding-top:10px">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">Browse by interest</div><h2>Explore Topics</h2><p>Topic shortcuts for the subjects that will organize the Media Hub library.</p></div></div>
+        <div class="topic-grid">
+          <a class="topic" href="#library" data-topic="network"><div class="topic-icon">⌁</div><b>Networking</b><span>Protocols & foundations</span></a>
+          <a class="topic" href="#library" data-topic="web"><div class="topic-icon">⌬</div><b>Web Security</b><span>Application research</span></a>
+          <a class="topic" href="#library" data-topic="linux"><div class="topic-icon">&gt;_</div><b>Linux</b><span>Systems & command line</span></a>
+          <a class="topic" href="#library" data-topic="forensics"><div class="topic-icon">◎</div><b>Digital Forensics</b><span>Files & metadata</span></a>
+          <a class="topic" href="#library" data-topic="programming"><div class="topic-icon">{ }</div><b>Programming</b><span>Python & scripting</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about" style="padding-top:8px">
+      <div class="container"><div class="community"><div><div class="eyebrow">Join the community</div><h2>Learn. Share. Research responsibly.</h2><p>Create a member account to take part in discussions when comments are enabled. The public library will remain available for visitors to explore.</p></div><a class="btn btn-primary" href="cyberalfa-media-hub-auth-v2.html">Join CyberAlfa ↗</a></div></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-row"><span>© <span id="year"></span> CyberAlfa Media Hub. Built for responsible learning.</span><div class="footer-links"><a href="#home">Home</a><a href="#library">Library</a><a href="cyberalfa-media-hub-auth-v2.html">Member Login</a></div></div></footer>
+
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal"><div class="eyebrow">Library preview</div><h3 id="modalTitle">Sample content</h3><p>This is a sample homepage card. In the next stage, we will connect real video links, thumbnails, titles and descriptions from Firestore. No video has been uploaded yet.</p><div class="modal-actions"><button class="btn" id="closeModal" type="button">Close</button><a class="btn btn-primary" href="cyberalfa-media-hub-auth-v2.html">Member login</a></div></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCU1BX4MAuB4FHV8NIXj8fwmLAWi3NC5Zo",
+      authDomain: "mediahub-d01e8.firebaseapp.com",
+      projectId: "mediahub-d01e8",
+      storageBucket: "mediahub-d01e8.firebasestorage.app",
+      messagingSenderId: "876183009566",
+      appId: "1:876183009566:web:6b2f67040ce19c8f42710f",
+      measurementId: "G-7GMCX5B1WF"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const memberState = document.getElementById("memberState");
+      const memberName = document.getElementById("memberName");
+      const avatarText = document.getElementById("avatarText");
+      const loginBtn = document.getElementById("loginBtn");
+      const accountBtn = document.getElementById("accountBtn");
+      let signedInUser = null;
+
+      accountBtn.addEventListener("click", async (event) => {
+        if (accountBtn.getAttribute("href") !== "#logout") return;
+        event.preventDefault();
+        try {
+          await signOut(auth);
+          window.location.reload();
+        } catch (error) {
+          alert("Could not log out. Please try again.");
+          console.error(error);
+        }
+      });
+
+      onAuthStateChanged(auth, (user) => {
+        signedInUser = user && user.emailVerified ? user : null;
+        if (signedInUser) {
+          const name = signedInUser.displayName || signedInUser.email?.split("@")[0] || "Member";
+          memberName.textContent = name;
+          avatarText.textContent = name.trim().charAt(0).toUpperCase() || "M";
+          memberState.classList.add("show");
+          loginBtn.textContent = "My Account";
+          loginBtn.href = "cyberalfa-media-hub-auth-v2.html";
+          accountBtn.textContent = "Log out";
+          accountBtn.href = "#logout";
+        } else {
+          memberState.classList.remove("show");
+          loginBtn.textContent = "Log in / Join";
+          loginBtn.href = "cyberalfa-media-hub-auth-v2.html";
+          accountBtn.textContent = "Member access";
+          accountBtn.href = "cyberalfa-media-hub-auth-v2.html";
+        }
+      });
+    } catch (error) {
+      console.error("Firebase initialization failed:", error);
+    }
+
+    // Functional library filters and search for the sample homepage cards.
+    const cards = [...document.querySelectorAll(".media-card")];
+    const filterButtons = [...document.querySelectorAll(".filter")];
+    const searchInput = document.getElementById("searchInput");
+    const emptyState = document.getElementById("emptyState");
+    let activeFilter = "all";
+
+    function filterCards() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const categoryMatch = activeFilter === "all" || card.dataset.category === activeFilter;
+        const textMatch = !query || `${card.dataset.search} ${card.innerText}`.toLowerCase().includes(query);
+        const show = categoryMatch && textMatch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      emptyState.classList.toggle("show", visible === 0);
+    }
+    filterButtons.forEach((button) => button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+      filterButtons.forEach((item) => item.classList.toggle("active", item === button));
+      filterCards();
+    }));
+    searchInput.addEventListener("input", filterCards);
+
+    // Sample card preview modal.
+    const modal = document.getElementById("previewModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const closeModal = () => modal.classList.remove("show");
+    document.querySelectorAll(".preview-btn").forEach((button) => button.addEventListener("click", () => {
+      modalTitle.textContent = button.closest(".media-card").querySelector("h3").textContent;
+      modal.classList.add("show");
+    }));
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+
+    // Mobile navigation.
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
